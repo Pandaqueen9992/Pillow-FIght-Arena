@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ct0rbxbxbqait"]
+
+[ext_resource type="Script" uid="uid://ip3cu0q1nu4a" path="res://scenes/gamer.gd" id="1_flcco"]
+[ext_resource type="Texture2D" uid="uid://dyhsxk6pnlit1" path="res://animated_gamer/gamer_01.png" id="1_yrx6t"]
+[ext_resource type="Texture2D" uid="uid://c7kcc5ww10vrj" path="res://animated_gamer/gamer_02.png" id="2_flcco"]
+[ext_resource type="Texture2D" uid="uid://cnehon6tdy0mo" path="res://animated_gamer/gamer_03.png" id="3_q62uj"]
+[ext_resource type="Texture2D" uid="uid://dq8s7w0hrbeuu" path="res://animated_gamer/gamer_04.png" id="4_vkymv"]
+[ext_resource type="Texture2D" uid="uid://iekedv7qb4pv" path="res://animated_gamer/gamer_05.png" id="5_ubb0t"]
+[ext_resource type="Texture2D" uid="uid://fa5dj7c0xl17" path="res://animated_gamer/gamer_06.png" id="6_otogl"]
+[ext_resource type="Texture2D" uid="uid://qeo7q2poe1fr" path="res://animated_gamer/gamer_07.png" id="7_3t8ye"]
+[ext_resource type="Texture2D" uid="uid://ekll8chbxip0" path="res://animated_gamer/gamer_08.png" id="8_m1pee"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h5lsj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yrx6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_flcco")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q62uj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_vkymv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ubb0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_otogl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3t8ye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m1pee")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Gamer" type="CharacterBody2D" unique_id=696924656]
+script = ExtResource("1_flcco")
+
+[node name="GamerImage" type="AnimatedSprite2D" parent="." unique_id=903949644]
+position = Vector2(0, 110)
+rotation = 3.1289852
+scale = Vector2(1.1994798, 0.61625)
+sprite_frames = SubResource("SpriteFrames_h5lsj")
+autoplay = "default"
+
+[node name="Gamer" type="Area2D" parent="." unique_id=1296544533]
+
+[node name="col1" type="CollisionPolygon2D" parent="Gamer" unique_id=304575251]
+position = Vector2(4, 114)
+polygon = PackedVector2Array(150, -53, 150, 16, 141, 18, 142, 32, 128, 31, 128, 68, 118, 67, 117, 85, 106, 82, 106, 96, 92, 94, 92, 106, 46, 107, 45, 122, -85, 122, -85, 108, -97, 108, -98, 97, -108, 94, -108, 85, -124, 85, -124, 35, -137, 35, -137, 22, -150, 23, -149, -50, -139, -52, -139, -65, -102, -67, -103, -78, -90, -77, -89, -91, -80, -90, -81, -103, -67, -103, -67, -114, 67, -116, 67, -106, 76, -105, 79, -97, 91, -95, 90, -81, 103, -80, 103, -69, 137, -69, 138, -55)
+
+[node name="col2" type="CollisionPolygon2D" parent="." unique_id=287294000]
+position = Vector2(4, 114)
+polygon = PackedVector2Array(150, -53, 150, 16, 141, 18, 142, 32, 128, 31, 128, 68, 118, 67, 117, 85, 106, 82, 106, 96, 92, 94, 92, 106, 46, 107, 45, 122, -85, 122, -85, 108, -97, 108, -98, 97, -108, 94, -108, 85, -124, 85, -124, 35, -137, 35, -137, 22, -150, 23, -149, -50, -139, -52, -139, -65, -102, -67, -103, -78, -90, -77, -89, -91, -80, -90, -81, -103, -67, -103, -67, -114, 67, -116, 67, -106, 76, -105, 79, -97, 91, -95, 90, -81, 103, -80, 103, -69, 137, -69, 138, -55)
+
+[connection signal="area_entered" from="Gamer" to="." method="_on_party_pooper_area_entered"]
+[connection signal="area_exited" from="Gamer" to="." method="_on_party_pooper_area_exited"]
+[connection signal="body_entered" from="Gamer" to="." method="_on_gamer_body_entered"]
+[connection signal="body_exited" from="Gamer" to="." method="_on_gamer_body_exited"]

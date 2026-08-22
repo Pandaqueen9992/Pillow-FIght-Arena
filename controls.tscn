@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cnxkhj7fgxnqw"]
+
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="1_i2gav"]
+
+[node name="Control" type="Control" unique_id=1334010574]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Control1" type="ColorRect" parent="." unique_id=1085337512]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 227.0
+offset_bottom = 22.0
+color = Color(0.07450981, 0.41960785, 1, 0.7176471)
+
+[node name="ControlText" type="RichTextLabel" parent="Control1" unique_id=1162229919]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_i2gav")
+theme_override_font_sizes/normal_font_size = 24
+text = "[SPACE] Throw Pillow"
+
+[node name="Control2" type="ColorRect" parent="." unique_id=1761782729]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 227.0
+offset_bottom = 54.0
+color = Color(0.7019608, 0.003921569, 0.98039216, 0.72156864)
+
+[node name="ControlText" type="RichTextLabel" parent="Control2" unique_id=956280266]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_i2gav")
+theme_override_font_sizes/normal_font_size = 24
+text = "[SHIFT] Sprint"
+
+[node name="Control3" type="ColorRect" parent="." unique_id=808814634]
+layout_mode = 0
+offset_top = -34.0
+offset_right = 227.0
+offset_bottom = -8.0
+color = Color(0.8784314, 1, 0, 0.72156864)
+
+[node name="ControlText" type="RichTextLabel" parent="Control3" unique_id=2126696353]
+layout_mode = 0
+offset_right = 222.0
+offset_bottom = 30.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_i2gav")
+theme_override_font_sizes/normal_font_size = 24
+text = "[R] Restart"

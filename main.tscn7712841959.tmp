@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dfqaxp11pvg8h"]
+
+[ext_resource type="PackedScene" uid="uid://c45tmnu18abe4" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://lfpn1reefusk" path="res://skull.png" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://co34j8fkdds8a" path="res://scenes/skull.gd" id="2_sugp2"]
+[ext_resource type="AudioStream" uid="uid://baa1qjv00mxrw" path="res://crunchy.mp3" id="4_jyhfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1412, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(127, 889.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1282, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(134.5, 893)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sugp2"]
+radius = 33.0
+height = 78.0
+
+[node name="Main" type="Node2D" unique_id=1987938971]
+
+[node name="Player" parent="." unique_id=1306209365 instance=ExtResource("1_o5qli")]
+position = Vector2(631, 521)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1226798184]
+
+[node name="Wall 1" type="StaticBody2D" parent="Walls" unique_id=1598406206]
+position = Vector2(5, 562)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall 1" unique_id=1953759628]
+position = Vector2(575, 156)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Wall 2" type="StaticBody2D" parent="Walls" unique_id=1056670404]
+position = Vector2(5, 562)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall 2" unique_id=1571178289]
+position = Vector2(-71, -225.625)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Wall 3" type="StaticBody2D" parent="Walls" unique_id=1213898207]
+position = Vector2(393, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall 3" unique_id=980294962]
+position = Vector2(120, -14)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Wall 4" type="StaticBody2D" parent="Walls" unique_id=69177540]
+position = Vector2(393, -39)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall 4" unique_id=912257148]
+position = Vector2(827, 378.5)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="Skull" type="Area2D" parent="." unique_id=490221160]
+position = Vector2(199, 200)
+script = ExtResource("2_sugp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Skull" unique_id=1828217597]
+position = Vector2(-2, -7)
+shape = SubResource("CapsuleShape2D_sugp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Skull" unique_id=1909124164]
+position = Vector2(-1.999999, -4)
+scale = Vector2(0.48750007, 0.46875003)
+texture = ExtResource("2_0wfyh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=136189251]
+offset_left = 133.0
+offset_top = 96.0
+offset_right = 282.0
+offset_bottom = 148.0
+theme_override_font_sizes/normal_font_size = 36
+text = "Press 'E'"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=37342410]
+stream = ExtResource("4_jyhfs")
+volume_db = 1.334
+
+[connection signal="body_entered" from="Skull" to="Skull" method="_on_body_entered"]
+[connection signal="body_exited" from="Skull" to="Skull" method="_on_body_exited"]
+[connection signal="ready" from="Skull" to="Skull" method="_on_ready"]

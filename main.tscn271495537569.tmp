@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dfqaxp11pvg8h"]
+
+[ext_resource type="Texture2D" uid="uid://0ihfbm5nwora" path="res://light_brown_lego.png" id="1_muem4"]
+[ext_resource type="PackedScene" uid="uid://c45tmnu18abe4" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://knjuvg74e25h" path="res://scenes/pillow.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://ct0rbxbxbqait" path="res://scenes/gamer.tscn" id="3_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://brliy467rx5f1" path="res://interact.mp3" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://b05colefiyxhs" path="res://poof.wav" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cslloqlbilnjr" path="res://scenes/party_pooper.tscn" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://h4hprbq02i7k" path="res://dash.wav" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://b24q4prb88t8x" path="res://scenes/door.tscn" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://c2hknnc27ccx1" path="res://You Can Do This.mp3" id="8_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://cqr4ogf1moklt" path="res://scenes/mood_meter.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bdlctje05a810" path="res://scenes/interaction_txt.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://cxd0341slxdl7" path="res://scenes/game_over.tscn" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://boapktponfvor" path="res://scenes/shop_button.tscn" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://ca7036fq10hp4" path="res://scenes/shop.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://b641wig3w3q2g" path="res://scenes/cash.tscn" id="15_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://cnxkhj7fgxnqw" path="res://scenes/controls.tscn" id="16_jbj1t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1218, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(127, 758.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1224, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(141, 751)
+
+[node name="Main" type="Node2D" unique_id=1987938971]
+
+[node name="BG" type="TextureRect" parent="." unique_id=712000160]
+offset_left = -65.0
+offset_top = -12.0
+offset_right = 999.0
+offset_bottom = 550.0
+texture = ExtResource("1_muem4")
+expand_mode = 1
+
+[node name="PartyPooper" parent="." unique_id=597286721 instance=ExtResource("6_tefeu")]
+position = Vector2(886.00006, 107)
+scale = Vector2(0.7, 0.7)
+
+[node name="Player" parent="." unique_id=1306209365 instance=ExtResource("1_o5qli")]
+position = Vector2(631, 492)
+
+[node name="Gamer" parent="." unique_id=696924656 instance=ExtResource("3_eb6dy")]
+visibility_layer = 2
+position = Vector2(60, 60)
+scale = Vector2(0.3, 0.3)
+collision_mask = 2
+
+[node name="Pillow" parent="." unique_id=1071897816 instance=ExtResource("2_sugp2")]
+position = Vector2(240.99998, 221)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1226798184]
+
+[node name="Wall 1" type="StaticBody2D" parent="Walls" unique_id=1598406206]
+position = Vector2(5, 562)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 1" unique_id=1953759628]
+position = Vector2(478, 27)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Wall 2" type="StaticBody2D" parent="Walls" unique_id=1056670404]
+position = Vector2(5, 562)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 2" unique_id=1571178289]
+position = Vector2(-71, -291.125)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Wall 3" type="StaticBody2D" parent="Walls" unique_id=1213898207]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 3" unique_id=980294962]
+position = Vector2(87, -14)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Wall 4" type="StaticBody2D" parent="Walls" unique_id=69177540]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 4" unique_id=912257148]
+position = Vector2(625.5, 307.5)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=37342410]
+stream = ExtResource("4_jyhfs")
+volume_db = 1.334
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=2073343920]
+stream = ExtResource("4_tbgi4")
+
+[node name="DashSFX" type="AudioStreamPlayer" parent="." unique_id=624698545]
+stream = ExtResource("6_tipki")
+volume_db = -4.052
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=36483881]
+stream = ExtResource("8_jkv2x")
+volume_db = -5.0
+autoplay = true
+parameters/looping = true
+
+[node name="Door" parent="." unique_id=370480036 instance=ExtResource("7_o6xl0")]
+position = Vector2(68, 450.00003)
+
+[node name="InteractionTxt" parent="." unique_id=1379200858 instance=ExtResource("10_choun")]
+position = Vector2(287, 191)
+
+[node name="MoodMeter" parent="." unique_id=796655022 instance=ExtResource("9_85g3d")]
+offset_left = 83.0
+offset_top = 19.0
+offset_right = 325.0
+offset_bottom = 49.0
+
+[node name="Cash" parent="." unique_id=1525702477 instance=ExtResource("15_jkv2x")]
+offset_left = 877.0
+offset_top = 14.0
+offset_right = 937.0
+offset_bottom = 56.0
+theme_override_font_sizes/normal_font_size = 36
+
+[node name="GameOver" parent="." unique_id=725991589 instance=ExtResource("11_ya4ey")]
+offset_right = 951.0
+
+[node name="ShopButton" parent="." unique_id=580075466 instance=ExtResource("13_trceg")]
+offset_left = 22.0
+offset_top = 304.0
+offset_right = 115.0
+offset_bottom = 356.0
+focus_mode = 0
+
+[node name="Shop" parent="." unique_id=516884464 instance=ExtResource("14_a8y0u")]
+offset_left = 160.0
+offset_top = 144.0
+offset_right = 160.0
+offset_bottom = 144.0
+
+[node name="Control" parent="." unique_id=1334010574 instance=ExtResource("16_jbj1t")]
+offset_left = 719.0
+offset_top = 476.0
+offset_right = 759.0
+offset_bottom = 516.0
+
+[connection signal="body_entered" from="Pillow" to="PartyPooper" method="_on_pillow_body_entered"]

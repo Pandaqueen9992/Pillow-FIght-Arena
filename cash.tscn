@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b641wig3w3q2g"]
+
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="1_41pws"]
+
+[node name="Cash" type="RichTextLabel" unique_id=1525702477]
+custom_minimum_size = Vector2(250, 0)
+offset_left = -145.0
+offset_right = 53.0
+offset_bottom = 63.0
+theme_override_colors/default_color = Color(0.33810416, 0.5227699, 3.85046e-07, 1)
+theme_override_fonts/normal_font = ExtResource("1_41pws")
+theme_override_font_sizes/normal_font_size = 24
+scroll_active = false

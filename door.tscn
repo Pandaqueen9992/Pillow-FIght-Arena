@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b24q4prb88t8x"]
+
+[ext_resource type="Texture2D" uid="uid://iep0pfvxxtok" path="res://door.png" id="1_hpvv5"]
+[ext_resource type="Script" uid="uid://csrwwe4m7uogk" path="res://scenes/door.gd" id="1_uvdjg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpvv5"]
+size = Vector2(83.5, 129.25)
+
+[node name="Door" type="StaticBody2D" unique_id=370480036]
+scale = Vector2(1.4012245, 1.3314779)
+script = ExtResource("1_uvdjg")
+
+[node name="DoorImage" type="Sprite2D" parent="." unique_id=1585934730]
+position = Vector2(-0.7398769, 0)
+scale = Vector2(0.24085858, 0.25948104)
+texture = ExtResource("1_hpvv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=64251259]
+shape = SubResource("RectangleShape2D_hpvv5")

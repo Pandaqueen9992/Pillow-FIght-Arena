@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bdlctje05a810"]
+
+[ext_resource type="Texture2D" uid="uid://d3iof6l8pm5bg" path="res://animated_interaction_txt/interaction_01.png" id="1_gy1ro"]
+[ext_resource type="Texture2D" uid="uid://bktda17ddybgq" path="res://animated_interaction_txt/interaction_02.png" id="2_tcuao"]
+[ext_resource type="Texture2D" uid="uid://tajq5x4vtrc4" path="res://animated_interaction_txt/interaction_03.png" id="3_jjusj"]
+[ext_resource type="Texture2D" uid="uid://carm0sa43umpm" path="res://animated_interaction_txt/interaction_04.png" id="4_cmybc"]
+[ext_resource type="Texture2D" uid="uid://bwl3xiqjc7vcw" path="res://animated_interaction_txt/interaction_05.png" id="5_nir4o"]
+[ext_resource type="Texture2D" uid="uid://cpnhnx1cb4neb" path="res://animated_interaction_txt/interaction_06.png" id="6_nta4r"]
+[ext_resource type="Texture2D" uid="uid://ckblm0abahk0w" path="res://animated_interaction_txt/interaction_07.png" id="7_cxf46"]
+[ext_resource type="Texture2D" uid="uid://v82xqrlwknc3" path="res://animated_interaction_txt/interaction_08.png" id="8_3buu6"]
+[ext_resource type="Texture2D" uid="uid://5fisdx0sxx7x" path="res://animated_interaction_txt/interaction_09.png" id="9_ea3xx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1r46k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gy1ro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_tcuao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jjusj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cmybc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nir4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nta4r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_cxf46")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3buu6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ea3xx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="InteractionTxt" type="AnimatedSprite2D" unique_id=286800371]
+position = Vector2(0, 1)
+scale = Vector2(2.328125, 2.015625)
+sprite_frames = SubResource("SpriteFrames_1r46k")
+autoplay = "default"
+speed_scale = 2.0

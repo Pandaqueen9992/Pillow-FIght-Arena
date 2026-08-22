@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://dfqaxp11pvg8h"]
+
+[ext_resource type="Texture2D" uid="uid://0ihfbm5nwora" path="res://light_brown_lego.png" id="1_muem4"]
+[ext_resource type="PackedScene" uid="uid://c45tmnu18abe4" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://bbf4qg0j565jf" path="res://dark_purple_lego.png" id="1_yq6so"]
+[ext_resource type="PackedScene" uid="uid://knjuvg74e25h" path="res://scenes/pillow.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://ct0rbxbxbqait" path="res://scenes/gamer.tscn" id="3_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://brliy467rx5f1" path="res://interact.mp3" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://b05colefiyxhs" path="res://poof.wav" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cslloqlbilnjr" path="res://scenes/party_pooper.tscn" id="6_tefeu"]
+[ext_resource type="AudioStream" uid="uid://h4hprbq02i7k" path="res://dash.wav" id="6_tipki"]
+[ext_resource type="PackedScene" uid="uid://b24q4prb88t8x" path="res://scenes/door.tscn" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://cfxw3f1vy4tan" path="res://Music.mp3" id="8_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://cqr4ogf1moklt" path="res://scenes/mood_meter.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://bdlctje05a810" path="res://scenes/interaction_txt.tscn" id="10_choun"]
+[ext_resource type="Script" uid="uid://bx33xy5ek2oxx" path="res://scenes/vc.gd" id="11_jscy8"]
+[ext_resource type="AudioStream" uid="uid://55tggfgfh6cv" path="res://game sfx/Oof.mp3" id="11_og1vs"]
+[ext_resource type="PackedScene" uid="uid://cxd0341slxdl7" path="res://scenes/game_over.tscn" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://boapktponfvor" path="res://scenes/shop_button.tscn" id="13_trceg"]
+[ext_resource type="AudioStream" uid="uid://bj75w7tvse7ml" path="res://game sfx/Attack Distance.mp3" id="14_2f3dj"]
+[ext_resource type="PackedScene" uid="uid://ca7036fq10hp4" path="res://scenes/shop.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://b641wig3w3q2g" path="res://scenes/cash.tscn" id="15_jkv2x"]
+[ext_resource type="AudioStream" uid="uid://c1npe6aye0f3d" path="res://game sfx/Game Feedback.mp3" id="15_yq6so"]
+[ext_resource type="AudioStream" uid="uid://dlie4410jogbj" path="res://game sfx/Health Feedback.mp3" id="16_fv21b"]
+[ext_resource type="PackedScene" uid="uid://cnxkhj7fgxnqw" path="res://scenes/controls.tscn" id="16_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://d0vjbf7imwu13" path="res://scenes/enemy_spawner.tscn" id="18_dp3eg"]
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="19_0ld40"]
+[ext_resource type="Script" uid="uid://drkedge812oa1" path="res://scenes/time.gd" id="20_gqmmt"]
+[ext_resource type="AudioStream" uid="uid://cds7owtchqbxb" path="res://game sfx/You Won.mp3" id="21_y6deb"]
+[ext_resource type="AudioStream" uid="uid://cpjpfsrgm8rn7" path="res://game sfx/You Died.mp3" id="22_og1vs"]
+[ext_resource type="AudioStream" uid="uid://bcxs11hjh6gt" path="res://game sfx/Shop Open.mp3" id="23_2wyq8"]
+[ext_resource type="PackedScene" uid="uid://i64yrlqdmrwh" path="res://scenes/credits_btn.tscn" id="30_fv21b"]
+[ext_resource type="PackedScene" uid="uid://bfydui8a6kj81" path="res://scenes/menu.tscn" id="31_tel4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1705, 81)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(79.5, 956)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1696, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(79.5, 958)
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_vxglm"]
+shuffle = true
+loop = false
+stream_count = 3
+stream_0 = ExtResource("14_2f3dj")
+stream_1 = ExtResource("15_yq6so")
+stream_2 = ExtResource("16_fv21b")
+
+[node name="Main" type="Node2D" unique_id=1987938971]
+
+[node name="OuterBG" type="TextureRect" parent="." unique_id=60378709]
+offset_left = -1243.0
+offset_top = -594.0
+offset_right = 2263.0
+offset_bottom = 1185.0
+texture = ExtResource("1_yq6so")
+expand_mode = 1
+
+[node name="InnerBG" type="TextureRect" parent="." unique_id=712000160]
+offset_left = -369.0
+offset_top = -181.0
+offset_right = 1332.0
+offset_bottom = 782.0
+texture = ExtResource("1_muem4")
+expand_mode = 1
+
+[node name="PartyPooper" parent="." unique_id=597286721 instance=ExtResource("6_tefeu")]
+position = Vector2(886.00006, 107)
+scale = Vector2(0.7, 0.7)
+
+[node name="Player" parent="." unique_id=1306209365 instance=ExtResource("1_o5qli")]
+position = Vector2(631, 492)
+
+[node name="Gamer" parent="." unique_id=696924656 instance=ExtResource("3_eb6dy")]
+visibility_layer = 2
+position = Vector2(60, 60)
+scale = Vector2(0.3, 0.3)
+collision_mask = 2
+
+[node name="Pillow" parent="." unique_id=1071897816 instance=ExtResource("2_sugp2")]
+position = Vector2(240.99998, 221)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1226798184]
+
+[node name="Wall 1" type="StaticBody2D" parent="Walls" unique_id=1598406206]
+position = Vector2(-2, 783)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 1" unique_id=1953759628]
+position = Vector2(483.5, 38.5)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Wall 2" type="StaticBody2D" parent="Walls" unique_id=1056670404]
+position = Vector2(5, 562)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 2" unique_id=1571178289]
+position = Vector2(-411.25, -262)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Wall 3" type="StaticBody2D" parent="Walls" unique_id=1213898207]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 3" unique_id=980294962]
+position = Vector2(89, -171)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Wall 4" type="StaticBody2D" parent="Walls" unique_id=69177540]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 4" unique_id=912257148]
+position = Vector2(979.25, 338)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=2073343920]
+stream = ExtResource("4_tbgi4")
+
+[node name="DashSFX" type="AudioStreamPlayer" parent="." unique_id=624698545]
+stream = ExtResource("6_tipki")
+volume_db = -4.052
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=36483881]
+stream = ExtResource("8_gqmmt")
+volume_db = -15.0
+autoplay = true
+parameters/looping = true
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=37342410]
+stream = ExtResource("4_jyhfs")
+volume_db = 1.334
+
+[node name="ShopSFX" type="AudioStreamPlayer" parent="." unique_id=1373069334]
+stream = ExtResource("23_2wyq8")
+volume_db = 2.0
+
+[node name="OofSFX" type="AudioStreamPlayer" parent="." unique_id=1068767505]
+stream = ExtResource("11_og1vs")
+volume_db = 2.0
+
+[node name="YouDiedSFX" type="AudioStreamPlayer" parent="." unique_id=935732524]
+stream = ExtResource("22_og1vs")
+volume_db = 2.0
+autoplay = true
+
+[node name="YouWonSFX" type="AudioStreamPlayer" parent="." unique_id=2096215524]
+stream = ExtResource("21_y6deb")
+volume_db = 2.0
+
+[node name="Vc" type="AudioStreamPlayer" parent="." unique_id=1359024311]
+stream = SubResource("AudioStreamPlaylist_vxglm")
+volume_db = 1.0
+pitch_scale = 2.0
+autoplay = true
+script = ExtResource("11_jscy8")
+
+[node name="Door" parent="." unique_id=370480036 instance=ExtResource("7_o6xl0")]
+position = Vector2(68, 450.00003)
+
+[node name="InteractionTxt" parent="." unique_id=1379200858 instance=ExtResource("10_choun")]
+position = Vector2(287, 191)
+
+[node name="EnemySpawner" parent="." unique_id=1188006607 instance=ExtResource("18_dp3eg")]
+enemy_scenes = Array[PackedScene]([ExtResource("6_tefeu"), ExtResource("3_eb6dy")])
+
+[node name="MainGUI" type="CanvasLayer" parent="." unique_id=806428882]
+
+[node name="Shop" parent="MainGUI" unique_id=516884464 instance=ExtResource("14_a8y0u")]
+offset_left = 160.0
+offset_top = 144.0
+offset_right = 160.0
+offset_bottom = 144.0
+
+[node name="Control" parent="MainGUI" unique_id=1334010574 instance=ExtResource("16_jbj1t")]
+offset_left = 719.0
+offset_top = 476.0
+offset_right = 759.0
+offset_bottom = 516.0
+
+[node name="Cash" parent="MainGUI" unique_id=1525702477 instance=ExtResource("15_jkv2x")]
+offset_left = 877.0
+offset_top = 14.0
+offset_right = 937.0
+offset_bottom = 56.0
+theme_override_font_sizes/normal_font_size = 36
+
+[node name="MoodMeter" parent="MainGUI" unique_id=796655022 instance=ExtResource("9_85g3d")]
+offset_left = 83.0
+offset_top = 19.0
+offset_right = 325.0
+offset_bottom = 49.0
+value = 100.0
+show_percentage = false
+
+[node name="ShopButton" parent="MainGUI" unique_id=580075466 instance=ExtResource("13_trceg")]
+offset_left = 22.0
+offset_top = 304.0
+offset_right = 115.0
+offset_bottom = 356.0
+focus_mode = 0
+
+[node name="CreditsBTN" parent="MainGUI" unique_id=1159711298 instance=ExtResource("30_fv21b")]
+offset_left = 23.0
+offset_top = 247.0
+offset_right = 142.0
+offset_bottom = 299.0
+focus_mode = 0
+
+[node name="Time" type="RichTextLabel" parent="MainGUI" unique_id=951920460]
+top_level = true
+offset_left = 21.0
+offset_top = 60.0
+offset_right = 352.0
+offset_bottom = 100.0
+theme_override_colors/default_color = Color(0.28263196, 0.00012944765, 0.3214791, 1)
+theme_override_fonts/normal_font = ExtResource("19_0ld40")
+theme_override_font_sizes/normal_font_size = 36
+text = "1s"
+script = ExtResource("20_gqmmt")
+
+[node name="End" parent="MainGUI" unique_id=782992678 instance=ExtResource("11_ya4ey")]
+offset_left = -9.0
+offset_top = 6.0
+offset_right = -9.0
+offset_bottom = 6.0
+
+[node name="Menu" parent="MainGUI" unique_id=1913870865 instance=ExtResource("31_tel4y")]
+
+[connection signal="body_entered" from="Pillow" to="PartyPooper" method="_on_pillow_body_entered"]

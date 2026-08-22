@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://knjuvg74e25h"]
+
+[ext_resource type="Script" uid="uid://co34j8fkdds8a" path="res://scenes/pillow.gd" id="1_hg3ry"]
+[ext_resource type="Texture2D" uid="uid://daxlrkg5pw5rp" path="res://freeform plush pillow.png" id="2_wxprh"]
+[ext_resource type="Texture2D" uid="uid://jf46suhfobie" path="res://animated_player/player_01.png" id="3_1luaj"]
+
+[node name="Pillow" type="Area2D" unique_id=1071897816]
+position = Vector2(-47.000004, -85)
+scale = Vector2(2.2566907, 2.0851877)
+script = ExtResource("1_hg3ry")
+default_offset = Vector2(0, 0)
+
+[node name="PillowImage" type="Sprite2D" parent="." unique_id=478485754]
+position = Vector2(0.4431305, -4.3161597)
+scale = Vector2(0.077922724, 0.08077022)
+texture = ExtResource("2_wxprh")
+centered = false
+offset = Vector2(10, 0)
+
+[node name="Collision" type="CollisionPolygon2D" parent="." unique_id=404864504]
+position = Vector2(19.497578, 11.509754)
+scale = Vector2(0.9978958, 1.1563556)
+polygon = PackedVector2Array(18.27898, 12.588804, 18.832888, 10.190939, 14.95553, 8.39254, 14.95553, 2.9973412, 16.063347, 2.9973412, 16.063347, -3.5967865, 14.401621, -4.1962547, 14.95553, -7.1935883, 17.171164, -7.1935883, 19.940704, -11.989319, 18.27898, -13.787716, 16.063347, -13.787716, 10.524261, -10.190918, 5.539086, -11.389851, -2.76954, -11.389851, -3.3234484, -9.591454, -9.970349, -10.190918, -15.509434, -13.1882515, -18.278975, -11.389851, -18.278975, -8.991985, -14.401617, -5.3951874, -14.401617, 4.196274, -12.739891, 3.5968075, -13.2938, 7.1936073, -14.955524, 7.1936073, -16.61725, 8.992006, -16.61725, 11.389872, -10.524258, 11.989338, -9.416441, 8.992006, -7.2008076, 8.992006, -6.0929904, 10.190939, -2.2156315, 10.790405, -1.1078148, 11.989338, 7.200811, 11.989338, 7.75472, 10.190939, 9.970354, 10.190939, 11.078171, 13.188271)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1919477929]
+top_level = true
+position = Vector2(-6.5049953, -54.915997)
+scale = Vector2(0.04690622, 0.049474966)
+energy = 3.0
+blend_mode = 2
+shadow_enabled = true
+texture = ExtResource("3_1luaj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="ready" from="." to="." method="_on_ready"]

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c45tmnu18abe4"]
+
+[ext_resource type="Script" uid="uid://ce4lrmjxxi7yq" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://jf46suhfobie" path="res://animated_player/player_01.png" id="2_smehm"]
+[ext_resource type="Texture2D" uid="uid://bfr8m8m2jl4dg" path="res://animated_player/player_02.png" id="3_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://mcqbilesrnbd" path="res://animated_player/player_03.png" id="4_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://c5hu3s7urif7c" path="res://animated_player/player_04.png" id="5_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://b5e6a0vql7ew5" path="res://animated_player/player_05.png" id="6_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://bbq73binq1q27" path="res://animated_player/player_06.png" id="7_jej6c"]
+[ext_resource type="Texture2D" uid="uid://dpxk6x0mgu10l" path="res://animated_player/player_07.png" id="8_f1ej7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vyb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_smehm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ur7pv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_y4r1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d2wvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3v2ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jej6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_f1ej7")
+}],
+"loop": true,
+"name": &"breathing",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1306209365]
+position = Vector2(167, 197)
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1253178263]
+position = Vector2(1, -9)
+polygon = PackedVector2Array(35, 30, 37, 9, 33, 9, 33, -4, 30, -7, 28, -7, 26, -18, 23, -19, 23, -23, 20, -23, 19, -48, 15, -48, 16, -53, -24, -52, -24, -47, -28, -47, -28, -23, -33, -25, -32, -19, -36, -19, -35, -7, -38, -6, -38, 12, -42, 13, -42, 28, -39, 28, -38, 32, -35, 32, -35, 36, -30, 36, -29, 41, -17, 43, -15, 45, 26, 46, 25, 42, 31, 41, 28, 36, 32, 37)
+
+[node name="PlayerImage" type="AnimatedSprite2D" parent="." unique_id=1050460841]
+position = Vector2(1, -1)
+scale = Vector2(0.375, 0.4)
+sprite_frames = SubResource("SpriteFrames_3vyb7")
+animation = &"breathing"
+autoplay = "breathing"
+frame = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=835007780]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

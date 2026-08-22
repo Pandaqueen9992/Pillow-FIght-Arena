@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://i64yrlqdmrwh"]
+
+[ext_resource type="PackedScene" uid="uid://boapktponfvor" path="res://scenes/shop_button.tscn" id="1_g6cr3"]
+[ext_resource type="Script" uid="uid://dmqidc4d6daqt" path="res://scenes/credits_btn.gd" id="2_wttqd"]
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="4_dbljk"]
+
+[node name="CreditsBTN" unique_id=580075466 instance=ExtResource("1_g6cr3")]
+text = "CREDITS"
+script = ExtResource("2_wttqd")
+
+[node name="Credits" type="CanvasLayer" parent="." index="0" unique_id=1503868540]
+
+[node name="BG" type="ColorRect" parent="Credits" index="0" unique_id=1798871949]
+offset_left = 248.0
+offset_top = 119.0
+offset_right = 716.0
+offset_bottom = 388.0
+color = Color(0.19472271, 0.00048532643, 0.3896849, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Developer" type="RichTextLabel" parent="Credits" index="1" unique_id=1573055351]
+offset_left = 284.0
+offset_top = 151.0
+offset_right = 705.0
+offset_bottom = 201.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_dbljk")
+theme_override_font_sizes/normal_font_size = 50
+text = "Made By MagniZoom"
+metadata/_edit_use_anchors_ = true
+
+[node name="Artist" type="RichTextLabel" parent="Credits" index="2" unique_id=1800609150]
+offset_left = 284.0
+offset_top = 203.0
+offset_right = 705.0
+offset_bottom = 253.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_dbljk")
+theme_override_font_sizes/normal_font_size = 50
+text = "Artist: DLance"
+metadata/_edit_use_anchors_ = true
+
+[node name="CoArtist" type="RichTextLabel" parent="Credits" index="3" unique_id=1316954328]
+offset_left = 281.0
+offset_top = 256.0
+offset_right = 702.0
+offset_bottom = 306.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_dbljk")
+theme_override_font_sizes/normal_font_size = 50
+text = "Co-artist: Althea"
+metadata/_edit_use_anchors_ = true
+
+[node name="CoArtist2" type="RichTextLabel" parent="Credits" index="4" unique_id=1695269231]
+offset_left = 279.0
+offset_top = 312.0
+offset_right = 700.0
+offset_bottom = 362.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_dbljk")
+theme_override_font_sizes/normal_font_size = 50
+text = "Playtested by: hv0c."
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cslloqlbilnjr"]
+
+[ext_resource type="Script" uid="uid://dm02xmnyhsy6e" path="res://scenes/party_pooper.gd" id="1_olgex"]
+[ext_resource type="Texture2D" uid="uid://lfpn1reefusk" path="res://skull.png" id="1_rplhc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_olgex"]
+radius = 77.22581
+height = 161.80646
+
+[node name="PartyPooper" type="Area2D" unique_id=876361099]
+script = ExtResource("1_olgex")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=241088444]
+position = Vector2(1.0000005, -1)
+scale = Vector2(0.8111001, 0.8148763)
+texture = ExtResource("1_rplhc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1550370558]
+position = Vector2(1, -2)
+scale = Vector2(0.81578946, 0.8095238)
+shape = SubResource("CapsuleShape2D_olgex")

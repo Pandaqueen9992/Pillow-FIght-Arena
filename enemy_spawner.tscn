@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d0vjbf7imwu13"]
+
+[ext_resource type="Script" uid="uid://cenkrf3pkxisy" path="res://scenes/enemy_spawner.gd" id="1_ks1gq"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1188006607]
+script = ExtResource("1_ks1gq")
+enemy_scenes = Array[PackedScene]([null, null])
+
+[node name="SpawnPoint1" type="Marker2D" parent="." unique_id=2128579312]
+position = Vector2(91, 103)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." unique_id=35967616]
+position = Vector2(857, 438)
+
+[node name="SpawnPoint3" type="Marker2D" parent="." unique_id=1576427539]
+position = Vector2(301, 134)
+
+[node name="SpawnPoint4" type="Marker2D" parent="." unique_id=1643548446]
+position = Vector2(135, 454)

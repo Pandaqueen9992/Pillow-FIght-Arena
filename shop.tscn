@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://ca7036fq10hp4"]
+
+[ext_resource type="Script" uid="uid://ditl01u7op05o" path="res://scenes/shop.gd" id="1_1l46r"]
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="1_lx5au"]
+[ext_resource type="Texture2D" uid="uid://c0o5lm6btnnx7" path="res://dark_brown_lego.png" id="2_1l46r"]
+[ext_resource type="Texture2D" uid="uid://5x47x4qt6go2" path="res://lego_texture.png" id="4_032fp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l46r"]
+bg_color = Color(0.38431373, 0.101960786, 0.53333336, 0.8901961)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fc2m"]
+bg_color = Color(0.38431373, 0.101960786, 0.53333336, 0.8901961)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_032fp"]
+bg_color = Color(0.28821802, 0.065859266, 0.40506083, 0.8901961)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Shop" type="Control" unique_id=1232219338]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_1l46r")
+
+[node name="ShopBG" type="TextureRect" parent="." unique_id=1524884032]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -10.0
+offset_right = 633.0
+offset_bottom = 326.0
+texture = ExtResource("2_1l46r")
+expand_mode = 5
+
+[node name="ShopTitle" type="Control" parent="." unique_id=1643313818]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ShopTextBG" type="ColorRect" parent="ShopTitle" unique_id=2121478888]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 5.0
+offset_right = 348.0
+offset_bottom = 45.0
+color = Color(0.8352093, 0.8075517, 0.79172045, 0.8392157)
+
+[node name="ShopText" type="RichTextLabel" parent="ShopTitle" unique_id=780146264]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 7.0
+offset_right = 351.0
+offset_bottom = 47.0
+theme_override_colors/default_color = Color(0.12367246, 0.027886648, 0.0016048417, 1)
+theme_override_fonts/normal_font = ExtResource("1_lx5au")
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 24
+text = "Shop"
+vertical_alignment = 1
+
+[node name="Item1" type="Control" parent="." unique_id=107686451]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Item1TextBG" type="ColorRect" parent="Item1" unique_id=2095220218]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 70.0
+offset_right = 156.0
+offset_bottom = 181.0
+color = Color(0.9537793, 0.2193217, 0.7028226, 0.54901963)
+
+[node name="Item1Text2" type="RichTextLabel" parent="Item1" unique_id=1575608675]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 66.0
+offset_right = 148.0
+offset_bottom = 106.0
+theme_override_colors/default_color = Color(0.12367246, 0.027886648, 0.0016048417, 1)
+theme_override_fonts/normal_font = ExtResource("1_lx5au")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+text = "+10 Mood"
+vertical_alignment = 1
+
+[node name="Item1BTN" type="Button" parent="Item1" unique_id=585526960]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 148.0
+offset_right = 151.0
+offset_bottom = 176.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.22745098, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.8862745, 0, 1)
+theme_override_colors/font_hover_color = Color(0.0061929836, 0.5497045, 1.92523e-07, 1)
+theme_override_fonts/font = ExtResource("1_lx5au")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_1l46r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2fc2m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_032fp")
+text = "Buy for $5"
+
+[node name="Texture" type="TextureRect" parent="Item1" unique_id=117770545]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 102.0
+offset_right = 125.0
+offset_bottom = 138.0
+texture = ExtResource("4_032fp")
+
+[node name="Item2" type="Control" parent="." unique_id=1583357520]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Item2TextBG" type="ColorRect" parent="Item2" unique_id=655310680]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 70.0
+offset_right = 278.0
+offset_bottom = 181.0
+color = Color(0.9537793, 0.2193217, 0.7028226, 0.54901963)
+
+[node name="Item2Text2" type="RichTextLabel" parent="Item2" unique_id=1551631797]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 66.0
+offset_right = 294.0
+offset_bottom = 106.0
+theme_override_colors/default_color = Color(0.12367246, 0.027886648, 0.0016048417, 1)
+theme_override_fonts/normal_font = ExtResource("1_lx5au")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+text = "+100 Mood"
+vertical_alignment = 1
+
+[node name="Item2BTN" type="Button" parent="Item2" unique_id=1568209603]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 148.0
+offset_right = 276.0
+offset_bottom = 176.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.22745098, 1, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.15686275, 0.8862745, 0, 1)
+theme_override_colors/font_hover_color = Color(0.0061929836, 0.5497045, 1.92523e-07, 1)
+theme_override_fonts/font = ExtResource("1_lx5au")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_1l46r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2fc2m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_032fp")
+text = "Buy for $50"
+
+[node name="Texture" type="TextureRect" parent="Item2" unique_id=555783743]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 102.0
+offset_right = 248.0
+offset_bottom = 138.0
+texture = ExtResource("4_032fp")
+
+[node name="Notice" type="Control" parent="." unique_id=266931258]
+anchors_preset = 0
+offset_left = 181.0
+offset_top = 121.0
+offset_right = 221.0
+offset_bottom = 161.0
+
+[node name="NoticeTextBG" type="ColorRect" parent="Notice" unique_id=2006725182]
+layout_mode = 0
+offset_left = -164.0
+offset_top = 112.0
+offset_right = 417.0
+offset_bottom = 195.0
+color = Color(0.3031743, 0.564042, 1, 0.54901963)
+
+[node name="NoticeText" type="RichTextLabel" parent="Notice" unique_id=1041548022]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 116.0
+offset_right = 466.0
+offset_bottom = 196.0
+theme_override_colors/default_color = Color(0.12367246, 0.027886648, 0.0016048417, 1)
+theme_override_fonts/normal_font = ExtResource("1_lx5au")
+theme_override_font_sizes/normal_font_size = 36
+theme_override_font_sizes/bold_font_size = 24
+text = "Follow me on itch.io to get updated!
+"
+vertical_alignment = 1
+
+[connection signal="pressed" from="Item1/Item1BTN" to="." method="_on_item_1btn_pressed"]
+[connection signal="pressed" from="Item2/Item2BTN" to="." method="_on_item_2btn_pressed"]

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://dfqaxp11pvg8h"]
+
+[ext_resource type="PackedScene" uid="uid://c45tmnu18abe4" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://knjuvg74e25h" path="res://scenes/pillow.tscn" id="2_sugp2"]
+[ext_resource type="AudioStream" uid="uid://brliy467rx5f1" path="res://interact.mp3" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://b05colefiyxhs" path="res://poof.wav" id="4_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://denl6fbtn7xrk" path="res://Mysterious Sci-Fi Song.mp3" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cslloqlbilnjr" path="res://scenes/party_pooper.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://b24q4prb88t8x" path="res://scenes/door.tscn" id="7_o6xl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(1412, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(127, 889.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(1282, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(134.5, 893)
+
+[node name="Main" type="Node2D" unique_id=1987938971]
+
+[node name="BG" type="ColorRect" parent="." unique_id=1233808689]
+offset_left = -125.0
+offset_top = -104.0
+offset_right = 1291.0
+offset_bottom = 787.0
+color = Color(0.77311534, 0.59970397, 0.25328845, 1)
+
+[node name="PartyPooper" parent="." unique_id=597286721 instance=ExtResource("6_tefeu")]
+position = Vector2(924, 107)
+
+[node name="Player" parent="." unique_id=1306209365 instance=ExtResource("1_o5qli")]
+position = Vector2(631, 521)
+
+[node name="Pillow" parent="." unique_id=1071897816 instance=ExtResource("2_sugp2")]
+position = Vector2(345, 278)
+
+[node name="Walls" type="Node2D" parent="." unique_id=1226798184]
+
+[node name="Wall 1" type="StaticBody2D" parent="Walls" unique_id=1598406206]
+position = Vector2(5, 562)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 1" unique_id=1953759628]
+position = Vector2(575, 156)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Wall 2" type="StaticBody2D" parent="Walls" unique_id=1056670404]
+position = Vector2(5, 562)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 2" unique_id=1571178289]
+position = Vector2(-71, -225.625)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Wall 3" type="StaticBody2D" parent="Walls" unique_id=1213898207]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 3" unique_id=980294962]
+position = Vector2(120, -14)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Wall 4" type="StaticBody2D" parent="Walls" unique_id=69177540]
+position = Vector2(393, -39)
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Wall 4" unique_id=912257148]
+position = Vector2(827, 378.5)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="InteractionTxt" type="RichTextLabel" parent="." unique_id=136189251]
+offset_left = 344.0
+offset_top = 177.0
+offset_right = 493.0
+offset_bottom = 229.0
+theme_override_colors/default_color = Color(1, 1, 0.09019608, 1)
+theme_override_font_sizes/normal_font_size = 36
+text = "Press 'E'"
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=37342410]
+stream = ExtResource("4_jyhfs")
+volume_db = 1.334
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=2073343920]
+stream = ExtResource("4_tbgi4")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=36483881]
+stream = ExtResource("5_tbgi4")
+volume_db = -5.402
+autoplay = true
+parameters/looping = true
+
+[node name="Door" parent="." unique_id=370480036 instance=ExtResource("7_o6xl0")]
+position = Vector2(68.00001, 556)
+
+[connection signal="body_entered" from="Pillow" to="PartyPooper" method="_on_pillow_body_entered"]

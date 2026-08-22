@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://boapktponfvor"]
+
+[ext_resource type="FontFile" uid="uid://xhyexxaikejs" path="res://JungleAdventurer.ttf" id="1_rxki5"]
+[ext_resource type="Script" uid="uid://b3hlnyhft6tks" path="res://scenes/shop_button.gd" id="2_g7nvd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3g03k"]
+bg_color = Color(0.8546505, 0.4123503, 0.16688761, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.37514234, 0.090832435, 0.018430468, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g7nvd"]
+bg_color = Color(0.85490197, 0.4117647, 0.16862746, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3764706, 0.09019608, 0.019607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rxki5"]
+bg_color = Color(0.8996078, 0.44666564, 0.20932207, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3764706, 0.09019608, 0.019607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="ShopButton" type="Button" unique_id=580075466]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 94.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.16519794, 0.04736124, 0.012305475, 1)
+theme_override_colors/font_pressed_color = Color(0.20267254, 0.040306497, 0.014653245, 1)
+theme_override_colors/font_hover_color = Color(0.19228867, 0.043952875, 0.014919618, 1)
+theme_override_fonts/font = ExtResource("1_rxki5")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_3g03k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g7nvd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rxki5")
+action_mode = 0
+text = "SHOP"
+script = ExtResource("2_g7nvd")
+
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]
