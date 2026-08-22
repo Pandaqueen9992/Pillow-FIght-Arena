@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c2hknnc27ccx1"
+path="res://.godot/imported/You Can Do This.mp3-3032b9e0f6fc02046b02aebefa97d87b.mp3str"
+
+[deps]
+
+source_file="res://You Can Do This.mp3"
+dest_files=["res://.godot/imported/You Can Do This.mp3-3032b9e0f6fc02046b02aebefa97d87b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
